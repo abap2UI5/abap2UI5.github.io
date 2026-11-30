@@ -1,0 +1,31 @@
+# abap2UI5
+
+> Framework for building SAP UI5 applications purely in ABAP - no JavaScript,
+> OData or RAP required. One ABAP class per app. This file is only a pointer:
+> the maps below are the ones to read.
+
+Most of what was written about abap2UI5 before release 1.143.0 - and so most
+of what a model remembers - names an API that has been replaced
+(`z2ui5_cl_xml_view`, `_bind_edit`, `view_model_update`, `z2ui5_cl_pop_*`).
+Read the current documentation before writing code.
+
+Build an app from the framework alone first, with no dependency beyond
+abap2UI5. Look at the add-ons only when a requirement grows into a feature
+that would be a project of its own.
+
+## Documentation
+
+- [Manual, as a map](https://abap2ui5.github.io/docs/llms.txt): every page with one line on what it covers
+- [Manual, complete](https://abap2ui5.github.io/docs/llms-full.txt): the whole documentation as one markdown document
+- [Client API](https://abap2ui5.github.io/docs/api/client-api.json): every method an app can call, as JSON
+- [Deprecations](https://abap2ui5.github.io/docs/api/deprecations.json): every replaced or removed name with its successor, as JSON
+
+## Code
+
+- [Framework, as a map](https://raw.githubusercontent.com/abap2UI5/abap2UI5/main/llms.txt): the agent guide for building apps, the API contract, samples and tools
+- [Samples](https://github.com/abap2UI5/samples/blob/main/SAMPLES.md): working example apps, one class each
+
+## Optional
+
+- [Add-ons, as a map](https://abap2ui5-addons.github.io/llms.txt): when to use each add-on and what it needs
+- [Add-ons, as data](https://abap2ui5-addons.github.io/addons.json): the same catalog as JSON
