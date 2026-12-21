@@ -27,9 +27,11 @@ test("the framework, preview and four groups keep the Home switcher", () => {
   assert.match(html, /popovertarget="family-roles">\s*Home/);
   assert.match(menu[1], /href="\/" aria-current="page"/);
   const links = [...menu[1].matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
-  const cards = [...groups[0][2].matchAll(/<a class="tile inside" href="([^"]+)">/g)].map(m => m[1]);
-  assert.deepEqual(links, ["/", ...cards]);
-  assert.doesNotMatch(menu[1], /target="_blank"/);
+  const cards = [...html.matchAll(/<a class="tile inside" href="([^"]+)">/g)].map(m => m[1]);
+  assert.equal(cards.length, 5);
+  assert.deepEqual(links.slice(0, 6), ["/", ...cards]);
+  assert.equal(links.length, 10);
+  assert.deepEqual([...menu[1].matchAll(/href="([^"]+)" target="_blank" rel="noopener"/g)].map(m => m[1]), links.slice(6));
   assert.doesNotMatch(html, /href="https:\/\/abap2ui5\.github\.io\/docs\/[^"]*" target="_blank"/);
 });
 

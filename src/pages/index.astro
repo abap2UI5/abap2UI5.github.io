@@ -1,5 +1,4 @@
 ---
-import "../styles/family.css";
 import Page from "../layouts/Page.astro";
 import { MARKS } from "../components/marks";
 
@@ -22,7 +21,7 @@ const groups: Group[] = [
     id: "try-it",
     title: "Explore online",
     tiles: [
-      { href: "https://abap2ui5.github.io/samples-site/", title: "Samples", text: "Find a working example by control or UI5 release and inspect its ABAP code.", inside: true, icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
+      { href: "https://abap2ui5.github.io/samples-site/", inside: true, title: "Samples", text: "Find a working example by control or UI5 release and inspect its ABAP code.", inside: true, icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
       { href: "https://abap2ui5.github.io/browser-playground/", title: "Playground", text: "Edit ABAP in your browser and see the app run alongside your code.", icon: "M2 4h20v16H2zM2 8h20M10 11l5 3-5 3z" },
       { href: "https://abap2ui5.github.io/browser-layout-editor/", title: "Layout Editor", text: "Drag and drop UI5 controls, then export your layout as an ABAP class.", icon: "M3 3h18v18H3zM3 9h18M10 9v12" },
     ],
@@ -31,7 +30,7 @@ const groups: Group[] = [
     id: "more",
     title: "Ecosystem",
     tiles: [
-      { href: "https://abap2ui5-addons.github.io/", title: "Addons & Tools", text: "Extend your SAP system, editor or build pipeline.", inside: true },
+      { href: "https://abap2ui5-addons.github.io/", inside: true, title: "Addons & Tools", text: "Extend your SAP system, editor or build pipeline.", inside: true },
       { href: "https://abap2ui5.github.io/browser-playground/ai/", title: "AI App Builder", text: "Describe your app and download the generated code for abapGit." },
       { href: "https://abap2ui5.github.io/browser-playground/pilot/", title: "AI Agent", text: "Give the agent a task and watch it interact with a running app." },
     ],
@@ -51,29 +50,6 @@ const groups: Group[] = [
 const base = import.meta.env.BASE_URL;
 ---
 <Page title="abap2UI5 – Build UI5 apps purely in ABAP" description="Build UI5 apps in a single ABAP class with abap2UI5, an open-source framework for NetWeaver and ABAP Cloud. Try it in the browser or install with abapGit.">
-  <header slot="header" class="family-bar">
-    <div class="family-inner">
-      <a class="brand" href={base}><img src={`${base}logo.png`} alt="" width="30" height="30"> abap2UI5</a>
-      <div class="family-switch">
-        <button type="button" popovertarget="family-roles">
-          Home <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-        </button>
-        <nav id="family-roles" class="family-panel" popover="auto" aria-label="Switch audience">
-          <a href={base} aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3z"/></svg>
-            Home
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
-          </a>
-          {audiences.map(({ href, title, icon }) => (
-            <a href={href}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
-              {title}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </div>
-  </header>
 
 <div class="home-content">
   <div class="hello">
