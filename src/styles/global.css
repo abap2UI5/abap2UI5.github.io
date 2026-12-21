@@ -236,13 +236,19 @@ img { max-width: 100%; height: auto; }
 .tile .text { font-size: 15px; line-height: 1.5; color: var(--muted); }
 /* the community: a row of small tiles - the border, the radius and the hover
  * of the big ones, the platform mark before the name, no text */
-.links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 140px); gap: 12px; }
-.links li { min-width: 0; }
+.links {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr)); gap: 12px;
+}
 .links a {
   display: flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 16px;
   border: 1px solid var(--line); border-radius: 12px; background: var(--card);
   color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none;
   transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+@media (max-width: 440px) {
+  .links { grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 8px; }
+  .links a { font-size: 14px; gap: 6px; padding: 11px 5px; }
 }
 .links a:hover { color: var(--ink); border-color: var(--brand); box-shadow: var(--shadow); transform: translateY(-2px); }
 .links .mark { width: 18px; height: 18px; flex: none; color: var(--muted); }
