@@ -11,7 +11,7 @@ test("the framework, preview and four groups keep the Home breadcrumb", () => {
   assert.match(html, /<h1 class="welcome">Build UI5 apps<br\s*\/?\s*>purely in <span>ABAP<\/span><\/h1>/);
   assert.match(html, /<p class="tagline">abap2UI5 is an open-source framework/);
   assert.match(html, /<form id="greeting" hidden>/);
-  assert.match(html, /<noscript>Example result for Alex/);
+  assert.match(html, /<noscript>Example result for Mia/);
   assert.match(html, /<div class="facts">[\s\S]*sample apps[\s\S]*contributors[\s\S]*ABAP Cloud/);
   const groups = [...html.matchAll(/<section class="group" id="([^"]+)">([\s\S]*?)<\/section>/g)];
   assert.deepEqual(groups.map(group => group[1]), ["introduction", "try-it", "more", "community"]);
