@@ -1,19 +1,22 @@
 ---
+import "../styles/family.css";
 import Page from "../layouts/Page.astro";
 import { MARKS } from "../components/marks";
 
 type Tile = { icon?: string; href: string; title: string; text?: string; mark?: keyof typeof MARKS; inside?: boolean };
 type Group = { id: string; title: string; tiles: Tile[] };
 
+const audiences = [
+  { href: "https://abap2ui5.github.io/docs/", inside: true, title: "For developers", text: "Read the docs, install the framework and build your first UI5 app.", icon: "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" },
+  { href: "https://abap2ui5.github.io/docs-manager/", inside: true, title: "For managers", text: "Explore use cases, costs and teams running abap2UI5 in production.", icon: "M3 21V4h12v17M15 10h6v11M1 21h22M7 8h4M7 12h4M7 16h4" },
+  { href: "https://abap2ui5.github.io/docs-insights/", inside: true, title: "For architects", text: "Compare abap2UI5 with RAP and freestyle UI5 and explore its architecture.", icon: "M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" },
+];
+
 const groups: Group[] = [
   {
     id: "introduction",
     title: "Get started",
-    tiles: [
-      { href: "https://abap2ui5.github.io/docs/", title: "For developers", text: "Read the docs, install the framework and build your first UI5 app.", icon: "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" },
-      { href: "https://abap2ui5.github.io/docs-manager/", title: "For managers", text: "Explore use cases, costs and teams running abap2UI5 in production.", icon: "M3 21V4h12v17M15 10h6v11M1 21h22M7 8h4M7 12h4M7 16h4" },
-      { href: "https://abap2ui5.github.io/docs-insights/", title: "For architects", text: "Compare abap2UI5 with RAP and freestyle UI5 and explore its architecture.", icon: "M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" },
-    ],
+    tiles: audiences,
   },
   {
     id: "try-it",
@@ -48,14 +51,38 @@ const groups: Group[] = [
 const base = import.meta.env.BASE_URL;
 ---
 <Page title="abap2UI5 – Build UI5 apps purely in ABAP" description="Build UI5 apps in a single ABAP class with abap2UI5, an open-source framework for NetWeaver and ABAP Cloud. Try it in the browser or install with abapGit.">
-<div class="wrap">
+  <header slot="header" class="family-bar">
+    <div class="family-inner">
+      <a class="brand" href={base}><img src={`${base}logo.png`} alt="" width="30" height="30"> abap2UI5</a>
+      <div class="family-switch">
+        <button type="button" popovertarget="family-roles">
+          Home <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+        <nav id="family-roles" class="family-panel" popover="auto" aria-label="Switch audience">
+          <a href={base} aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3z"/></svg>
+            Home
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+          </a>
+          {audiences.map(({ href, title, icon }) => (
+            <a href={href}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
+              {title}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+<div class="home-content">
   <div class="hello">
     <div>
       <h1 class="welcome">Build UI5 apps<br>purely in <span>ABAP</span></h1>
       <p class="tagline">abap2UI5 is an open-source framework for building UI5 apps in a single ABAP class. No JavaScript, OData or separate frontend project required.</p>
       <p class="calls">
         <a class="call primary" href="https://abap2ui5.github.io/browser-playground/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg>Try the playground</a>
-        <a class="call" href="https://abap2ui5.github.io/docs/get_started/quickstart" target="_blank" rel="noopener">Install with abapGit</a>
+        <a class="call" href="https://abap2ui5.github.io/docs/get_started/quickstart">Install with abapGit</a>
       </p>
       <p class="note">The playground runs in your browser. No SAP system needed.</p>
     </div>
@@ -87,7 +114,7 @@ const base = import.meta.env.BASE_URL;
   <div class="facts">
     <a href="https://abap2ui5.github.io/samples-site/"><strong>875</strong> sample apps</a>
     <a href="https://github.com/abap2UI5/abap2UI5/graphs/contributors" target="_blank" rel="noopener"><strong>25+</strong> contributors</a>
-    <a href="https://abap2ui5.github.io/docs/get_started/about" target="_blank" rel="noopener"><strong>NetWeaver 7.02</strong> to ABAP Cloud</a>
+    <a href="https://abap2ui5.github.io/docs/get_started/about"><strong>NetWeaver 7.02</strong> to ABAP Cloud</a>
     <a href="https://github.com/abap2UI5/abap2UI5/blob/main/LICENSE" target="_blank" rel="noopener"><strong>MIT</strong> license</a>
   </div>
 

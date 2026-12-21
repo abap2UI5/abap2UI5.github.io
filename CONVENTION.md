@@ -12,31 +12,20 @@ it changes here first, and each site follows in its own pull request.
 
 ## 1. The top line
 
-Top left, the logo (22px, `alt=""`) and the word **abap2UI5**, linking to the home page - always both, on every site. That
-is the way between the sites: every site leads home, and the home page is
-the one place that lists them all - the two role tiles, Try it online, More,
-Community. **No site carries a row of the other sites.** A reader who wants
-another site goes home and picks it, or follows a link in the text.
+Home and the three guides share a 64px bar. The logo and wordmark link
+home. Beside them, the current section opens a native popover with Home,
+For developers, For managers and For architects. Mark the current section
+with a red underline and its menu entry with a check. Home leaves the right
+side empty. Each guide uses that space for its local navigation.
 
-Beside the brand a site shows where the reader is as a breadcrumb: the home
-page says **Home**; its two sister sites say **Home / Samples** and
-**Home / Addons & Tools**, and a page deeper in continues the trail
-(**Home / Samples / Learn / Basics**, **Home / Addons & Tools / sapgui**).
-The ancestors are muted links, the separator `/` is in the line colour, and
-only the last entry - the current page, not a link - is marked: the ink
-colour, weight 600 and a 2px underline in the accent. The underline takes
-no height (`margin-bottom: -3px` against its 2px line and 1px gap): the
-marked word stays level with the rest of the trail. The home page reaches
-the sister sites by a tile that opens in the same tab (→), not by a tab.
+The menu and the three matching Home cards navigate in the same tab, as
+do Samples and Addons & Tools. Links from Home to standalone browser tools
+and external platforms open a new tab with `rel="noopener"`.
+
+Samples and Addons & Tools currently show the path after Home as a
+breadcrumb. Keep the parent links available on deeper pages.
 
 ```html
-<div class="topline">
-  <nav class="sites" aria-label="Breadcrumb">
-    <a class="brand" href="https://abap2ui5.github.io/"><img src="logo.png" alt="" width="22" height="22"> abap2UI5</a>
-    <a href="https://abap2ui5.github.io/" aria-current="page">Home</a>
-  </nav>
-</div>
-
 <!-- a sister site, one page deep -->
 <div class="topline">
   <nav class="sites" aria-label="Breadcrumb">

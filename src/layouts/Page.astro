@@ -45,13 +45,15 @@ const CSP = [
 <link rel="search" type="application/opensearchdescription+xml" title="abap2UI5" href={`${base}opensearch.xml`}>
 </head>
 <body>
-<div class="topline wrap">
-  <nav class="sites" aria-label="Breadcrumb">
-    <a class="brand" href={base}><img src={`${base}logo.png`} alt="" width="22" height="22"> abap2UI5</a>
-    {trail ? <a href={base}>Home</a> : <span aria-current="page">Home</span>}
-    {trail && <><span class="sep" aria-hidden="true">/</span><span aria-current="page">{trail}</span></>}
-  </nav>
-</div>
+<slot name="header">
+  <div class="topline wrap">
+    <nav class="sites" aria-label="Breadcrumb">
+      <a class="brand" href={base}><img src={`${base}logo.png`} alt="" width="22" height="22"> abap2UI5</a>
+      {trail ? <a href={base}>Home</a> : <span aria-current="page">Home</span>}
+      {trail && <><span class="sep" aria-hidden="true">/</span><span aria-current="page">{trail}</span></>}
+    </nav>
+  </div>
+</slot>
 <main id="main">
   <slot />
 </main>

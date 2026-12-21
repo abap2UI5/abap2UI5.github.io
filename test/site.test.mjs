@@ -7,7 +7,7 @@ import path from "node:path";
 const DIST = path.join(import.meta.dirname, "..", "dist");
 const html = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
 
-test("the framework, preview and four groups keep the Home breadcrumb", () => {
+test("the framework, preview and four groups keep the Home switcher", () => {
   assert.match(html, /<h1 class="welcome">Build UI5 apps<br\s*\/?\s*>purely in <span>ABAP<\/span><\/h1>/);
   assert.match(html, /<p class="tagline">abap2UI5 is an open-source framework/);
   assert.match(html, /<form id="greeting" hidden>/);
@@ -22,9 +22,15 @@ test("the framework, preview and four groups keep the Home breadcrumb", () => {
     ["Samples", "Playground", "Layout Editor"],
     ["Addons &amp; Tools", "AI App Builder", "AI Agent"],
   ]);
-  assert.equal(html.match(/<nav\b/g)?.length, 1);
-  assert.equal(html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0].match(/<a /g)?.length, 1);
-  assert.match(html, /<nav class="sites"[\s\S]*aria-current="page">Home<\/span>/, "the top line: the brand and Home, current");
+  const menu = html.match(/<nav id="family-roles"[^>]*popover="auto"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(menu);
+  assert.match(html, /popovertarget="family-roles">\s*Home/);
+  assert.match(menu[1], /href="\/" aria-current="page"/);
+  const links = [...menu[1].matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  const cards = [...groups[0][2].matchAll(/<a class="tile inside" href="([^"]+)">/g)].map(m => m[1]);
+  assert.deepEqual(links, ["/", ...cards]);
+  assert.doesNotMatch(menu[1], /target="_blank"/);
+  assert.doesNotMatch(html, /href="https:\/\/abap2ui5\.github\.io\/docs\/[^"]*" target="_blank"/);
 });
 
 test("only the local preview script runs on Home under the same-origin policy", () => {
@@ -116,12 +122,15 @@ test("everything the page loads is in dist/", () => {
 test("every tile leaves the page, to a site of the project or a channel of the community", () => {
   const tiles = [...html.matchAll(/<a class="tile[^"]*" href="([^"]+)"/g)].map((m) => m[1]);
   const opened = [...html.matchAll(/<a class="tile" href="[^"]+" target="_blank" rel="noopener"/g)].length;
-  const inside = [...html.matchAll(/<a class="tile inside" href="(https:\/\/abap2ui5-addons\.github\.io\/|https:\/\/abap2ui5\.github\.io\/samples-site\/)">/g)].length;
-  assert.equal(inside, 2, "Samples and Addons & Tools stay in the same tab");
-  for (const site of ["docs", "docs-manager", "docs-insights"]) {
-    assert.ok(html.includes(`<a class="tile" href="https://abap2ui5.github.io/${site}/" target="_blank" rel="noopener">`), site);
-  }
-  assert.equal(opened + inside, tiles.length, "every other tile opens in a new tab");
+  const inside = [...html.matchAll(/<a class="tile inside" href="([^"]+)">/g)].map(m => m[1]);
+  assert.deepEqual(inside, [
+    "https://abap2ui5.github.io/docs/",
+    "https://abap2ui5.github.io/docs-manager/",
+    "https://abap2ui5.github.io/docs-insights/",
+    "https://abap2ui5.github.io/samples-site/",
+    "https://abap2ui5-addons.github.io/",
+  ]);
+  assert.equal(opened + inside.length, tiles.length, "every other tile opens in a new tab");
   const row = html.match(/<ul class="links">([\s\S]*?)<\/ul>/);
   assert.ok(row, "the community is a row of links");
   const links = [...row[1].matchAll(/<a href="([^"]+)" target="_blank" rel="noopener"/g)].map((m) => m[1]);
