@@ -12,41 +12,17 @@ it changes here first, and each site follows in its own pull request.
 
 ## 1. The top line
 
-Top left, the logo (22px, `alt=""`) and the word **abap2UI5**, linking to the home page - always both, on every site. That
-is the way between the sites: every site leads home, and the home page is
-the one place that lists them all - the two role tiles, Try it online, More,
-Community. **No site carries a row of the other sites.** A reader who wants
-another site goes home and picks it, or follows a link in the text.
+Home, the three guides, Samples and Addons & Tools share a 64px bar.
+The wordmark links home. The underlined section opens the project menu.
+Group its entries in this order and mark the current section with a check.
 
-Beside the brand a site shows where the reader is as a breadcrumb: the home
-page says **Home**; its two sister sites say **Home / Samples** and
-**Home / Addons & Tools**, and a page deeper in continues the trail
-(**Home / Samples / Learn / Basics**, **Home / Addons & Tools / sapgui**).
-The ancestors are muted links, the separator `/` is in the line colour, and
-only the last entry - the current page, not a link - is marked: the ink
-colour, weight 600 and a 2px underline in the accent. The underline takes
-no height (`margin-bottom: -3px` against its 2px line and 1px gap): the
-marked word stays level with the rest of the trail. The home page reaches
-the sister sites by a tile that opens in the same tab (→), not by a tab.
+- Home
+- For developers, For managers, For architects
+- Samples, Addons & Tools
+- Playground, Layout Editor, AI App Builder, AI Agent
 
-```html
-<div class="topline">
-  <nav class="sites" aria-label="Breadcrumb">
-    <a class="brand" href="https://abap2ui5.github.io/"><img src="logo.png" alt="" width="22" height="22"> abap2UI5</a>
-    <a href="https://abap2ui5.github.io/" aria-current="page">Home</a>
-  </nav>
-</div>
-
-<!-- a sister site, one page deep -->
-<div class="topline">
-  <nav class="sites" aria-label="Breadcrumb">
-    <a class="brand" href="https://abap2ui5.github.io/"><img src="logo.png" alt="" width="22" height="22"> abap2UI5</a>
-    <a href="https://abap2ui5.github.io/">Home</a><span class="sep" aria-hidden="true">/</span>
-    <a href="/">Addons &amp; Tools</a><span class="sep" aria-hidden="true">/</span>
-    <span aria-current="page">sapgui</span>
-  </nav>
-</div>
-```
+All ten project links open in the same tab, including the cards and the
+Playground button on Home. Keep local parent links below the bar on detail pages.
 
 - A link to another abap2UI5 site is an absolute URL. A site that is a
   single-page application (VitePress) gives such a link `target="_self"`, or
@@ -60,7 +36,7 @@ the sister sites by a tile that opens in the same tab (→), not by a tab.
 - The four tools - the Playground, the AI App Builder, the AI Agent
   (abap2UI5/browser-playground) and the Layout Editor (abap2UI5/browser-layout-editor) -
   wear one look, the AI App Builder's: one bar of logo, **abap2UI5** and the
-  tool's name in the accent, which is a menu of all four tools with the one
+  tool's name in the accent, which is the project menu with the one
   on screen marked; the work on cards on a sunken page; pills for what is
   pressed; a light/dark switch at the right of the bar. The list of tools is
   kept in both repositories; change the two together.
