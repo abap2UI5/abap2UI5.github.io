@@ -28,11 +28,11 @@ test("the framework, preview and four groups keep the Home switcher", () => {
   assert.match(menu[1], /href="\/" aria-current="page"/);
   const links = [...menu[1].matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
   const cards = [...html.matchAll(/<a class="tile inside" href="([^"]+)">/g)].map(m => m[1]);
-  assert.equal(cards.length, 5);
-  assert.deepEqual(links.slice(0, 6), ["/", ...cards]);
+  assert.equal(cards.length, 9);
   assert.equal(links.length, 10);
-  assert.deepEqual([...menu[1].matchAll(/href="([^"]+)" target="_blank" rel="noopener"/g)].map(m => m[1]), links.slice(6));
-  assert.doesNotMatch(html, /href="https:\/\/abap2ui5\.github\.io\/docs\/[^"]*" target="_blank"/);
+  assert.deepEqual(new Set(links), new Set(["/", ...cards]));
+  assert.doesNotMatch(menu[1], /target="_blank"/);
+  assert.match(html, /class="call primary" href="https:\/\/abap2ui5\.github\.io\/browser-playground\/">/);
 });
 
 test("only the local preview script runs on Home under the same-origin policy", () => {
@@ -123,16 +123,8 @@ test("everything the page loads is in dist/", () => {
 
 test("every tile leaves the page, to a site of the project or a channel of the community", () => {
   const tiles = [...html.matchAll(/<a class="tile[^"]*" href="([^"]+)"/g)].map((m) => m[1]);
-  const opened = [...html.matchAll(/<a class="tile" href="[^"]+" target="_blank" rel="noopener"/g)].length;
-  const inside = [...html.matchAll(/<a class="tile inside" href="([^"]+)">/g)].map(m => m[1]);
-  assert.deepEqual(inside, [
-    "https://abap2ui5.github.io/docs/",
-    "https://abap2ui5.github.io/docs-manager/",
-    "https://abap2ui5.github.io/docs-insights/",
-    "https://abap2ui5.github.io/samples-site/",
-    "https://abap2ui5-addons.github.io/",
-  ]);
-  assert.equal(opened + inside.length, tiles.length, "every other tile opens in a new tab");
+  assert.equal(tiles.length, 9);
+  assert.doesNotMatch(html, /<a class="tile[^"]*"[^>]*target="_blank"/);
   const row = html.match(/<ul class="links">([\s\S]*?)<\/ul>/);
   assert.ok(row, "the community is a row of links");
   const links = [...row[1].matchAll(/<a href="([^"]+)" target="_blank" rel="noopener"/g)].map((m) => m[1]);

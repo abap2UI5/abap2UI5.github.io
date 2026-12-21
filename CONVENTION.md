@@ -21,9 +21,8 @@ Group its entries in this order and mark the current section with a check.
 - Samples, Addons & Tools
 - Playground, Layout Editor, AI App Builder, AI Agent
 
-The first six destinations open in the same tab. Mark tools with ↗ and
-open them in a new tab with `rel="noopener"`. Apply the same rule to the
-cards on Home. Keep local parent links below the bar on detail pages.
+All ten project links open in the same tab, including the cards and the
+Playground button on Home. Keep local parent links below the bar on detail pages.
 
 - A link to another abap2UI5 site is an absolute URL. A site that is a
   single-page application (VitePress) gives such a link `target="_self"`, or

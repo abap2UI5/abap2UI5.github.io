@@ -2,13 +2,13 @@
 import Page from "../layouts/Page.astro";
 import { MARKS } from "../components/marks";
 
-type Tile = { icon?: string; href: string; title: string; text?: string; mark?: keyof typeof MARKS; inside?: boolean };
+type Tile = { icon?: string; href: string; title: string; text?: string; mark?: keyof typeof MARKS };
 type Group = { id: string; title: string; tiles: Tile[] };
 
 const audiences = [
-  { href: "https://abap2ui5.github.io/docs/", inside: true, title: "For developers", text: "Read the docs, install the framework and build your first UI5 app.", icon: "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" },
-  { href: "https://abap2ui5.github.io/docs-manager/", inside: true, title: "For managers", text: "Explore use cases, costs and teams running abap2UI5 in production.", icon: "M3 21V4h12v17M15 10h6v11M1 21h22M7 8h4M7 12h4M7 16h4" },
-  { href: "https://abap2ui5.github.io/docs-insights/", inside: true, title: "For architects", text: "Compare abap2UI5 with RAP and freestyle UI5 and explore its architecture.", icon: "M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" },
+  { href: "https://abap2ui5.github.io/docs/", title: "For developers", text: "Read the docs, install the framework and build your first UI5 app.", icon: "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" },
+  { href: "https://abap2ui5.github.io/docs-manager/", title: "For managers", text: "Explore use cases, costs and teams running abap2UI5 in production.", icon: "M3 21V4h12v17M15 10h6v11M1 21h22M7 8h4M7 12h4M7 16h4" },
+  { href: "https://abap2ui5.github.io/docs-insights/", title: "For architects", text: "Compare abap2UI5 with RAP and freestyle UI5 and explore its architecture.", icon: "M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" },
 ];
 
 const groups: Group[] = [
@@ -21,7 +21,7 @@ const groups: Group[] = [
     id: "try-it",
     title: "Explore online",
     tiles: [
-      { href: "https://abap2ui5.github.io/samples-site/", inside: true, title: "Samples", text: "Find a working example by control or UI5 release and inspect its ABAP code.", inside: true, icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
+      { href: "https://abap2ui5.github.io/samples-site/", title: "Samples", text: "Find a working example by control or UI5 release and inspect its ABAP code.", icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" },
       { href: "https://abap2ui5.github.io/browser-playground/", title: "Playground", text: "Edit ABAP in your browser and see the app run alongside your code.", icon: "M2 4h20v16H2zM2 8h20M10 11l5 3-5 3z" },
       { href: "https://abap2ui5.github.io/browser-layout-editor/", title: "Layout Editor", text: "Drag and drop UI5 controls, then export your layout as an ABAP class.", icon: "M3 3h18v18H3zM3 9h18M10 9v12" },
     ],
@@ -30,7 +30,7 @@ const groups: Group[] = [
     id: "more",
     title: "Ecosystem",
     tiles: [
-      { href: "https://abap2ui5-addons.github.io/", inside: true, title: "Addons & Tools", text: "Extend your SAP system, editor or build pipeline.", inside: true },
+      { href: "https://abap2ui5-addons.github.io/", title: "Addons & Tools", text: "Extend your SAP system, editor or build pipeline." },
       { href: "https://abap2ui5.github.io/browser-playground/ai/", title: "AI App Builder", text: "Describe your app and download the generated code for abapGit." },
       { href: "https://abap2ui5.github.io/browser-playground/pilot/", title: "AI Agent", text: "Give the agent a task and watch it interact with a running app." },
     ],
@@ -57,7 +57,7 @@ const base = import.meta.env.BASE_URL;
       <h1 class="welcome">Build UI5 apps<br>purely in <span>ABAP</span></h1>
       <p class="tagline">abap2UI5 is an open-source framework for building UI5 apps in a single ABAP class. No JavaScript, OData or separate frontend project required.</p>
       <p class="calls">
-        <a class="call primary" href="https://abap2ui5.github.io/browser-playground/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg>Try the playground</a>
+        <a class="call primary" href="https://abap2ui5.github.io/browser-playground/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg>Try the playground</a>
         <a class="call" href="https://abap2ui5.github.io/docs/get_started/quickstart">Install with abapGit</a>
       </p>
       <p class="note">The playground runs in your browser. No SAP system needed.</p>
@@ -109,7 +109,7 @@ const base = import.meta.env.BASE_URL;
       <ul class="tiles">
         {g.tiles.map((t) => (
           <li>
-            <a class:list={["tile", { inside: t.inside }]} href={t.href} target={t.inside ? undefined : "_blank"} rel={t.inside ? undefined : "noopener"}>
+            <a class="tile inside" href={t.href}>
               {t.icon && <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg>}
               <strong>{t.title}</strong>
               <span class="text">{t.text}</span>
