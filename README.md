@@ -23,6 +23,11 @@ Sites that moved keep their old addresses: `/why/`, `/insights/`,
 script (`public/moved.js`) forwards them to the new address with the rest of
 the path, the query and the fragment.
 
+The home page shows a view excerpt based on [sample 494](https://github.com/abap2UI5/samples/blob/main/src/z2ui5_cl_smp_app_494.clas.abap).
+The greeting in `public/preview.js` simulates the result locally. It runs no ABAP
+and sends no input. Update the sample and contributor counts in
+`src/pages/index.astro` when the catalog and project figures change.
+
 Adding a tool, an addon or a channel is one line in the `groups` array of
 `src/pages/index.astro`. See `AGENTS.md` for the rules.
 

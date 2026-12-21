@@ -1,19 +1,6 @@
 ---
-/* The document around the page: head, a top line, the page. No foot: the
- * home page is a greeting and the tiles, and ends with the community row. No
- * header - the page is a greeting and the tiles. The top line is the one
- * thing the two sites share: the wordmark and the two sites as tabs with
- * the current one marked. abap2UI5-addons.github.io has
- * the same line with the other tab current.
- *
- * THE POLICY. GitHub Pages sets no headers of ours, so the Content-Security-
- * Policy is a <meta>. The scripts are the search box on /search/
- * (public/search.js) and the forwarder of moved addresses on the 404 page
- * (public/moved.js), files of this origin - script-src is
- * 'self', no
- * inline script, no handler attribute - and everything it loads or fetches
- * is this origin too: the index is /docs/search-index.json, published by the
- * docs next to this page. test/site.test.mjs holds the page to it. */
+/* Home runs the local preview, /search/ the search box and 404 the redirect.
+ * Scripts come from this origin and must work without inline handlers. */
 import "../styles/global.css";
 
 /* `trail`: a page of this site below Home, named in the top line as the

@@ -1,9 +1,4 @@
 // What the built page must keep, read off dist/ after `npm run build`.
-// node:test, no browser: the page is static HTML, so the properties worth
-// holding are in the file - the greeting and the four groups, the policy, the
-// one script (the search box) and nothing inline, nothing that points at a
-// file that is not there, and every tile leaving the page. What the box does
-// in a browser is the docs' matcher's business, tested there.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -12,21 +7,32 @@ import path from "node:path";
 const DIST = path.join(import.meta.dirname, "..", "dist");
 const html = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
 
-test("the page is the greeting and the four groups", () => {
-  assert.match(html, /<h1 class="welcome">[\s\S]*Welcome to abap2UI5/);
-  assert.match(html, /<\/h1>\s*<p class="tagline">Build UI5 Apps Purely in ABAP<\/p>/, "the line under the greeting");
-  for (const id of ["introduction", "try-it", "more", "community"]) {
-    assert.match(html, new RegExp(`<section class="group" id="${id}"`), `#${id}`);
-  }
-  assert.doesNotMatch(html, /<header|class="hero"|<nav class="nav"/, "no header, no hero, no section navigation");
+test("the framework, preview and four groups keep the Home breadcrumb", () => {
+  assert.match(html, /<h1 class="welcome">Build UI5 apps<br\s*\/?\s*>purely in <span>ABAP<\/span><\/h1>/);
+  assert.match(html, /<p class="tagline">abap2UI5 is an open-source framework/);
+  assert.match(html, /<form id="greeting" hidden>/);
+  assert.match(html, /<noscript>Example result for Alex/);
+  assert.match(html, /<div class="facts">[\s\S]*sample apps[\s\S]*contributors[\s\S]*ABAP Cloud/);
+  const groups = [...html.matchAll(/<section class="group" id="([^"]+)">([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(groups.map(group => group[1]), ["introduction", "try-it", "more", "community"]);
+  assert.deepEqual(groups.slice(0, 3).map(group =>
+    [...group[2].matchAll(/<strong>([^<]+)<\/strong>/g)].map(tile => tile[1])
+  ), [
+    ["For developers", "For managers", "For architects"],
+    ["Samples", "Playground", "Layout Editor"],
+    ["Addons &amp; Tools", "AI App Builder", "AI Agent"],
+  ]);
+  assert.equal(html.match(/<nav\b/g)?.length, 1);
+  assert.equal(html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0].match(/<a /g)?.length, 1);
   assert.match(html, /<nav class="sites"[\s\S]*aria-current="page">Home<\/span>/, "the top line: the brand and Home, current");
-  assert.doesNotMatch(html, /<nav class="sites"[\s\S]*abap2ui5-addons\.github\.io[\s\S]*<\/nav>/, "no Addons tab in the top line - the More tile leads there");
 });
 
-test("the home page runs no script, and the policy allows only this origin", () => {
-  assert.doesNotMatch(html, /<script\b/i, "a script on the home page - the search lives on /search/");
+test("only the local preview script runs on Home under the same-origin policy", () => {
+  assert.deepEqual(html.match(/<script\b[\s\S]*?<\/script>/gi), [
+    '<script type="module" src="/preview.js"></script>',
+  ]);
   assert.doesNotMatch(html, /id="search"|id="search-input"/, "a search box on the home page");
-  assert.match(html, />Install it in 5 minutes<\/a>/, "the second call");
+  assert.match(html, />Install with abapGit<\/a>/, "the second call");
   assert.doesNotMatch(html, /\son[a-z]+=/i, "an inline event handler");
   assert.doesNotMatch(html, /\sstyle="/i, "an inline style the policy would refuse");
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);

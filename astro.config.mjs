@@ -3,9 +3,7 @@
 // (.github/workflows/pages.yml). The sites it points at (/docs/, /why/,
 // /playground/, /layout-editor/) are built in their own repositories.
 //
-// Static output only: no client component, no island, no script at all; the
-// policy is `script-src 'self'` (src/layouts/Page.astro), and
-// test/site.test.mjs fails a build with any script.
+// Static HTML with local scripts only. See src/layouts/Page.astro.
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
