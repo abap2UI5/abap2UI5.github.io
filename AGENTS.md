@@ -115,5 +115,5 @@ imported; a change to it starts here.
   text stays under 500 words (the test holds it). What needs a paragraph is a
   link into the docs or the why-site.
 - **Toolchain:** Node 22 (`.nvmrc`, `engines`), every dependency pinned
-  exactly (astro 7.3.8), actions pinned to commits. Deployment needs
+  exactly (astro 7.5.3), actions pinned to commits. Deployment needs
   Settings → Pages → Source: "GitHub Actions" once.
